@@ -1,2 +1,36 @@
-<h1>안녕하세요! Vercel로 만든 첫 사이트입니다.</h1>
-<p>첫 프로젝트!</p>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>내 데이터 시각화 페이지</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div style="width: 80%; margin: auto;">
+        <h2>📊 내 취미 코딩 성적표</h2>
+        <canvas id="myChart"></canvas>
+    </div>
+
+    <script>
+        // 1. 표시할 데이터 설정 (이사님이 원하는 숫자로 바꿔보세요!)
+        const labels = ['1월', '2월', '3월', '4월', '5월', '6월'];
+        const data = {
+            labels: labels,
+            datasets: [{
+                label: '코딩 실력 향상도',
+                backgroundColor: 'rgb(75, 192, 192)',
+                borderColor: 'rgb(75, 192, 192)',
+                data: [10, 25, 45, 60, 85, 100], // 여기가 데이터 숫자입니다!
+            }]
+        };
+
+        // 2. 차트 그리기 설정
+        const config = {
+            type: 'line', // 선 그래프 (bar로 바꾸면 막대그래프가 됩니다)
+            data: data,
+        };
+
+        // 3. 화면에 출력
+        new Chart(document.getElementById('myChart'), config);
+    </script>
+</body>
+</html>
